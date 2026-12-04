@@ -19,6 +19,9 @@ const QUICK_COUNTDOWN_SEC = 15;   // szybka gra: tyle sekund od zebrania 2 gracz
 const SERIES_RACES = { match: 15, tournament: 20 };
 const MODES = ["single", "match", "tournament"];
 
+// Ile torów jest w grze (TRACK_NAMES); zwiększ, gdy dodasz nowy tor
+const TRACK_COUNT = 8;
+
 // Pola startowe w kolejnych biegach serii: [czerwony, niebieski, biały, żółty] (jak MATCH_GRID w grze)
 const MATCH_GRID = [
   [0, 2, 1, 3],
@@ -27,7 +30,7 @@ const MATCH_GRID = [
   [3, 1, 2, 0],
 ];
 
-const rooms = new Map(); // kod -> { code, slots: [ws|null x4], host: 0, racing: false, public: false, mode, raceNo, goId, timer: null, last: ms }
+const rooms = new Map(); // kod -> { code, slots: [ws|null x4], host: 0, racing: false, public: false, mode, raceNo, goId, track, timer: null, last: ms }
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "text/plain" });
@@ -90,6 +93,7 @@ function makeRoom(code, isPublic, mode) {
     mode: mode || "single",
     raceNo: 0,
     goId: 0,
+    track: 0,
     timer: null,
     countdownEnd: 0,
     last: Date.now(),
@@ -129,6 +133,7 @@ function sendGo(room) {
     players: playersOf(room),
     mode: room.mode,
     race: room.raceNo,
+    track: room.track, // tor wylosowany przez serwer
   });
 }
 
@@ -137,6 +142,7 @@ function startRace(room) {
   stopCountdown(room, false);
   room.racing = true;   // w serii zostaje true aż do końca, więc nikt nowy nie wskoczy w trakcie
   room.raceNo = 0;
+  room.track = Math.floor(Math.random() * TRACK_COUNT); // w serii ten sam tor przez wszystkie biegi
   sendGo(room);
 }
 
