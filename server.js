@@ -20,7 +20,7 @@ const SERIES_RACES = { match: 15, tournament: 20 };
 const MODES = ["single", "match", "tournament"];
 
 // Ile torów jest w grze (TRACK_NAMES); zwiększ, gdy dodasz nowy tor
-const TRACK_COUNT = 8;
+const TRACK_COUNT = 16;
 
 // Pola startowe w kolejnych biegach serii: [czerwony, niebieski, biały, żółty] (jak MATCH_GRID w grze)
 const MATCH_GRID = [
